@@ -1,0 +1,9 @@
+ITERS = 100  # how much does the alg think before move
+DEPTH = 40  # max depth in rollout
+C = 1.5  # the exploration index
+EMPTY_REWARD = 10  # reward for empty cells
+MAX_POS_RWRD = 2500  # reward if the max tile is in a corner
+SMOOTH_RWRD = 30  # reward if the state is smooth
+MONO_RWRD = 10  # reward for monotonicity
+SZ = 4  # how big is the board
+URL = "https://2048.ninja/"  # URL of the web game

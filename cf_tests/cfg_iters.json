@@ -1,0 +1,26 @@
+{
+    "def": {
+        "iters": 100,
+        "depth": 20,
+        "c": 1.2,
+        "em_rwrd": 10
+    },
+    "sim1": {
+        "iters": 50,
+        "depth": 20,
+        "c": 1.2,
+        "em_rwrd": 10
+    },
+    "sim2": {
+        "iters": 200,
+        "depth": 20,
+        "c": 1.2,
+        "em_rwrd": 10
+    },
+    "sim3": {
+        "iters": 400,
+        "depth": 20,
+        "c": 1.2,
+        "em_rwrd": 10
+    }
+}
