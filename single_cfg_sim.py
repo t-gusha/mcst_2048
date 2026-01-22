@@ -4,7 +4,7 @@ from algorithm.gameplay import mcts_search, reuse_root
 from algorithm.the_mcst import evaluate_state
 from algorithm.the_cfg import ITERS as iters
 
-NUM_GAMES = 20  # how many simultaneous simulations to run
+NUM_GAMES = 50  # how many simultaneous simulations to run
 
 
 def print_board(board):

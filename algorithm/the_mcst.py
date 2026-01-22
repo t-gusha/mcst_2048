@@ -8,7 +8,6 @@ dpth = the_cfg.DEPTH
 c_cf = the_cfg.C
 empt_rwrd = the_cfg.EMPTY_REWARD
 mx_pos_rwrd = the_cfg.MAX_POS_RWRD
-smooth_rwrd = the_cfg.SMOOTH_RWRD
 size = the_cfg.SZ
 mono_rwrd = the_cfg.MONO_RWRD
 
@@ -50,7 +49,9 @@ class MCTSNode:
                 # how good is this avg node
                 exploit = child.total_reward / child.visits
                 # c - should we explore more or less
-                explore = c * math.sqrt(math.log(self.visits) / child.visits)
+                explore = c * math.sqrt(
+                    math.log(max(1, self.visits)) / child.visits
+                )
                 # how good is it?
                 ucb = exploit + explore
             # keep the best node/path
@@ -100,11 +101,11 @@ def rollout(state, max_depth=dpth, em_rwrd=empt_rwrd, mx_pos_rew=mx_pos_rwrd):
             break
         # m = random.choice(moves)  # choose a random move
         # prefer down and left bcs of common strategy
-        prefs = [0, 3, 1, 2]  # 0 is up & 3 is down
+        prefs = [2, 3, 1, 0]  # 2 is down & 3 is left
         good_ms = [m for m in prefs if m in moves]
 
         if good_ms and random.random() < 0.7:
-            m = good_ms[0]
+            m = random.choice(good_ms[:2])
         else:
             m = random.choice(moves)
 
